@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #8B2635;
+    --color-secondary: #A0522D;
+    --color-accent: #D4AF37;
+    --color-neutral: #faf8f5;
+    --color-text: #2d2d2d;
+    --color-text-light: #666666;
+
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: 'Cormorant Garamond', serif;
+
+    --shadow-soft: 0 2px 15px -3px rgba(139, 38, 53, 0.1), 0 4px 6px -2px rgba(139, 38, 53, 0.05);
+    --shadow-soft-lg: 0 10px 40px -10px rgba(139, 38, 53, 0.15), 0 2px 10px -2px rgba(139, 38, 53, 0.05);
+  }
+
+  * {
+    @apply border-neutral-200;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-neutral-50 text-neutral-900 font-sans antialiased;
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif font-semibold text-neutral-900;
+    line-height: 1.3;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  h4 {
+    @apply text-xl md:text-2xl;
+  }
+
+  p {
+    @apply text-base text-neutral-700;
+    line-height: 1.8;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  button {
+    @apply transition-all duration-200;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply transition-all duration-200;
+  }
+}
+
+@layer components {
+
+  /* Button Styles */
+  .btn {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-200 inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-primary {
+    @apply bg-primary-700 text-white hover:bg-primary-800 active:scale-95 shadow-soft hover:shadow-soft-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary-600 text-white hover:bg-secondary-700 active:scale-95 shadow-soft hover:shadow-soft-lg;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary-700 text-primary-700 hover:bg-primary-700 hover:text-white active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-primary-700 hover:bg-primary-50 active:scale-95;
+  }
+
+  .btn-accent {
+    @apply bg-accent-400 text-neutral-900 hover:bg-accent-500 active:scale-95 shadow-soft;
+  }
+
+  /* Card Styles */
+  .card {
+    @apply bg-white rounded-xl shadow-soft p-6 transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply hover:shadow-soft-lg hover:-translate-y-1;
+  }
+
+  .card-product {
+    @apply bg-white rounded-2xl overflow-hidden shadow-soft transition-all duration-300 hover:shadow-soft-lg hover:-translate-y-2;
+  }
+
+  /* Input Styles */
+  .input {
+    @apply w-full px-4 py-3 rounded-lg border border-neutral-300 focus:border-primary-700 focus:ring-2 focus:ring-primary-100 outline-none bg-white text-neutral-900 placeholder:text-neutral-400;
+  }
+
+  .input-error {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-100;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-neutral-700 mb-2;
+  }
+
+  /* Badge Styles */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply bg-primary-100 text-primary-800;
+  }
+
+  .badge-secondary {
+    @apply bg-secondary-100 text-secondary-800;
+  }
+
+  .badge-accent {
+    @apply bg-accent-100 text-accent-800;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+
+  /* Container */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Section Spacing */
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  /* Heritage Decorative Elements */
+  .heritage-border {
+    @apply border-t-4 border-primary-700 relative;
+  }
+
+  .heritage-border::before {
+    content: '';
+    @apply absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-accent-400 rounded-full;
+  }
+
+  /* Text Styles */
+  .text-gradient {
+    @apply bg-gradient-heritage bg-clip-text text-transparent;
+  }
+
+  .heading-decorative {
+    @apply font-display text-primary-700 relative inline-block;
+  }
+
+  .heading-decorative::after {
+    content: '';
+    @apply absolute -bottom-2 left-0 w-1/3 h-1 bg-accent-400;
+  }
+
+  /* Loading Spinner */
+  .spinner {
+    @apply inline-block w-6 h-6 border-4 border-primary-200 border-t-primary-700 rounded-full animate-spin;
+  }
+
+  /* Modal Overlay */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4;
+  }
+
+  .modal-content {
+    @apply bg-white rounded-2xl shadow-soft-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto;
+  }
+
+  /* Dashboard Styles (Clean & Functional) */
+  .dashboard-card {
+    @apply bg-white rounded-lg shadow-sm p-6 border border-neutral-200;
+  }
+
+  .dashboard-stat {
+    @apply flex items-center justify-between p-4 bg-neutral-50 rounded-lg;
+  }
+
+  .dashboard-table {
+    @apply w-full border-collapse;
+  }
+
+  .dashboard-table th {
+    @apply bg-neutral-100 px-4 py-3 text-left text-sm font-semibold text-neutral-700 border-b border-neutral-200;
+  }
+
+  .dashboard-table td {
+    @apply px-4 py-3 text-sm text-neutral-600 border-b border-neutral-100;
+  }
+
+  /* Artisan Card */
+  .artisan-card {
+    @apply relative overflow-hidden rounded-2xl shadow-soft-lg transition-all duration-300 hover:shadow-xl;
+  }
+
+  .artisan-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10;
+  }
+
+  /* Product Grid */
+  .product-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6;
+  }
+
+  /* Form Group */
+  .form-group {
+    @apply mb-6;
+  }
+
+  /* Error Message */
+  .error-message {
+    @apply text-sm text-red-600 mt-1;
+  }
+
+  /* Success Message */
+  .success-message {
+    @apply text-sm text-green-600 mt-1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bg-pattern {
+    background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%238B2635" fill-opacity="0.03"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-neutral-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary-400;
+}
+
+/* Selection */
+::selection {
+  @apply bg-primary-200 text-primary-900;
+}
+
+/* Focus Visible */
+:focus-visible {
+  @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+}
